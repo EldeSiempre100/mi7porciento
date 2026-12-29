@@ -64,44 +64,57 @@ function buildContactsViewHtml({ authorizedOnInitialRequest, rows, consultaChile
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eef2f8">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="referrer" content="no-referrer">
   <title>Contactos privados · ${escapeHtml(CONFIG.marca.nombre)}</title>
   <style>
     :root {
-      --bg: #f4f7fb;
-      --surface: #ffffff;
-      --border: #cbd5e1;
-      --text: #0f172a;
-      --muted: #475569;
-      --primary: #0b57d0;
-      --danger: #b91c1c;
-      --danger-bg: #fef2f2;
+      --bg: #e9eef6;
+      --surface: rgba(255, 255, 255, 0.72);
+      --glass-edge: rgba(255, 255, 255, 0.8);
+      --border: rgba(60, 60, 67, 0.14);
+      --text: #1d1d1f;
+      --muted: #6b6f78;
+      --primary: #0071e3;
+      --primary-hover: #0060c9;
+      --danger: #c81e1e;
+      --danger-bg: rgba(200, 30, 30, 0.08);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Inter, "Segoe UI", system-ui, Roboto, sans-serif;
       font-size: 16px;
-      line-height: 1.45;
+      line-height: 1.5;
       color: var(--text);
-      background: var(--bg);
-      padding: 16px;
+      background:
+        radial-gradient(1100px 620px at 12% -8%, rgba(125, 180, 255, 0.42), transparent 62%),
+        radial-gradient(900px 560px at 92% 4%, rgba(196, 168, 255, 0.4), transparent 60%),
+        radial-gradient(1000px 700px at 50% 108%, rgba(143, 227, 207, 0.36), transparent 62%),
+        linear-gradient(180deg, #eef2f8 0%, #e9eef6 48%, #eef1f6 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      padding: 20px 16px 36px;
+      -webkit-font-smoothing: antialiased;
     }
     .wrap { max-width: 1480px; margin: 0 auto; }
     .topbar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px 20px;
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.56));
+      border: 1px solid var(--glass-edge);
+      border-radius: 24px;
+      padding: 18px 22px;
       margin-bottom: 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 12px 32px rgba(31, 38, 59, 0.08);
+      backdrop-filter: blur(22px) saturate(1.7);
+      -webkit-backdrop-filter: blur(22px) saturate(1.7);
     }
-    .topbar h1 { margin: 0 0 4px; font-size: 1.35rem; }
+    .topbar h1 { margin: 0 0 4px; font-size: 1.35rem; letter-spacing: -0.02em; }
     .meta { margin: 0; font-size: 0.9rem; color: var(--muted); }
     .actions { display: flex; flex-wrap: wrap; gap: 10px; }
     .btn {
@@ -109,60 +122,76 @@ function buildContactsViewHtml({ authorizedOnInitialRequest, rows, consultaChile
       align-items: center;
       justify-content: center;
       min-height: 42px;
-      padding: 8px 14px;
-      border-radius: 8px;
+      padding: 8px 16px;
+      border-radius: 14px;
       font-size: 0.92rem;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
-      border: 1px solid var(--primary);
+      border: 1px solid var(--glass-edge);
       font-family: inherit;
+      transition: transform 0.15s ease, filter 0.15s ease;
     }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-fill { background: var(--primary); color: #ffffff; }
-    .btn-outline { background: #ffffff; color: var(--primary); }
+    .btn-fill {
+      background: linear-gradient(180deg, #0a84ff 0%, var(--primary) 55%, var(--primary-hover) 100%);
+      border-color: rgba(0, 96, 201, 0.4);
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 18px rgba(0, 113, 227, 0.28);
+    }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--primary-hover);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 12px rgba(31, 38, 59, 0.06);
+    }
     .gate-banner {
       background: var(--danger-bg);
-      border: 1px solid #fca5a5;
+      border: 1px solid rgba(200, 30, 30, 0.3);
       color: var(--danger);
       padding: 16px 18px;
-      border-radius: 12px;
+      border-radius: 18px;
       margin-bottom: 16px;
       font-weight: 600;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
     .info-banner {
-      background: #eef5ff;
-      border: 1px solid #93c5fd;
-      color: #1e3a8a;
+      background: rgba(0, 113, 227, 0.1);
+      border: 1px solid rgba(0, 113, 227, 0.28);
+      color: #004c99;
       padding: 12px 16px;
-      border-radius: 10px;
+      border-radius: 16px;
       margin-bottom: 16px;
       font-size: 0.92rem;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
     .table-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.58));
+      border: 1px solid var(--glass-edge);
+      border-radius: 24px;
       overflow: hidden;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 12px 32px rgba(31, 38, 59, 0.08);
+      backdrop-filter: blur(22px) saturate(1.7);
+      -webkit-backdrop-filter: blur(22px) saturate(1.7);
     }
     .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 1280px; }
-    th, td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid #e2e8f0; }
-    th { background: #f1f5f9; font-weight: 700; color: #1e293b; white-space: nowrap; }
-    tr:hover td { background: #f8fafc; }
+    th, td { padding: 11px 13px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+    th { background: rgba(255, 255, 255, 0.65); font-weight: 700; color: var(--text); white-space: nowrap; }
+    tr:hover td { background: rgba(255, 255, 255, 0.48); }
     .num-col { text-align: right; font-variant-numeric: tabular-nums; }
-    .highlight-col { background: #eef5ff; color: var(--primary); }
+    .highlight-col { background: rgba(0, 113, 227, 0.08); color: var(--primary-hover); }
     .nowrap { white-space: nowrap; }
     .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.8rem; }
     .muted { color: var(--muted); }
     .empty-cell { text-align: center; padding: 32px 16px; color: var(--muted); font-size: 1rem; }
     .pill-ok {
       display: inline-block;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
-      background: #dcfce7;
-      color: #15803d;
+      background: rgba(24, 122, 60, 0.12);
+      color: #187a3c;
       font-weight: 700;
       font-size: 0.78rem;
       margin-bottom: 4px;
