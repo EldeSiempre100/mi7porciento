@@ -1,0 +1,657 @@
+:root {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-accent: #eef5ff;
+  --border: #cbd5e1;
+  --border-strong: #94a3b8;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --primary: #0b57d0;
+  --primary-hover: #0842a0;
+  --primary-soft: #d3e3fd;
+  --warning-bg: #fffbeb;
+  --warning-border: #f59e0b;
+  --warning-text: #92400e;
+  --error: #b91c1c;
+  --error-bg: #fef2f2;
+  --error-border: #fca5a5;
+  --success: #15803d;
+  --success-bg: #f0fdf4;
+  --success-border: #86efac;
+  --radius: 12px;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text);
+  background-color: var(--bg);
+  overflow-x: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 12px 16px 28px;
+  flex: 1;
+}
+
+.brand-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 0 8px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand-mark {
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--primary);
+}
+
+/* Header compacto pensado para caber con la calculadora en la primera pantalla del teléfono */
+.hero {
+  padding: 6px 0 12px;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.hero h1 {
+  margin: 6px 0 8px;
+  font-size: 1.375rem;
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.hero-lead {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.hero-lead strong {
+  color: var(--text);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+
+.error-summary {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
+  border-radius: 10px;
+  color: var(--error);
+  font-size: 0.9375rem;
+}
+
+.error-summary strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 1rem;
+}
+
+.error-summary ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.error-summary li + li {
+  margin-top: 4px;
+}
+
+.field-group {
+  margin-bottom: 16px;
+}
+
+.field-label {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.req-tag {
+  color: var(--error);
+  font-weight: 700;
+}
+
+.opt-tag {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.field-hint {
+  margin: 4px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.input-control,
+.select-control {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 12px;
+  font-size: 1rem;
+  line-height: 1.35;
+  font-family: inherit;
+  color: var(--text);
+  background-color: #ffffff;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 10px;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.select-wrapper {
+  position: relative;
+}
+
+.select-wrapper::after {
+  content: "▾";
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.select-control {
+  padding-right: 36px;
+}
+
+.input-prefix-wrap {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 10px;
+  background: #ffffff;
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input-prefix-wrap:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(11, 87, 208, 0.18);
+}
+
+.input-prefix {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  background: #f1f5f9;
+  border-right: 1px solid var(--border);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.input-prefix-wrap .input-control {
+  border: 0;
+  border-radius: 0;
+  min-height: 46px;
+}
+
+.input-prefix-wrap .input-control:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.input-control:focus,
+.select-control:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(11, 87, 208, 0.18);
+}
+
+.field-group.has-error .input-control,
+.field-group.has-error .select-control,
+.field-group.has-error .input-prefix-wrap {
+  border-color: var(--error);
+  background-color: #fffafa;
+}
+
+.field-error {
+  margin: 6px 0 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--error);
+}
+
+/* Calculadora del 7% visible en primera pantalla justo debajo de Renta */
+.calc-box {
+  margin: 4px 0 18px;
+  padding: 14px 16px;
+  background: var(--surface-accent);
+  border: 1.5px solid #93c5fd;
+  border-radius: 12px;
+}
+
+.calc-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.calc-title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #1e3a8a;
+}
+
+.calc-amount {
+  font-size: 1.75rem;
+  line-height: 1.15;
+  font-weight: 800;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.calc-caption {
+  margin: 6px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: #1e293b;
+}
+
+.tope-notice {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  background: var(--warning-bg);
+  border: 1px solid var(--warning-border);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  line-height: 1.42;
+  color: var(--warning-text);
+}
+
+.divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 18px 0;
+}
+
+.form-subtitle {
+  margin: 0 0 14px;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* Honeypot invisible para usuarios humanos y tecnologías de asistencia */
+.hp-trap {
+  position: absolute !important;
+  left: -10000px !important;
+  top: auto !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Bloque de consentimiento separado del botón de envío */
+.consent-box {
+  margin-top: 20px;
+  margin-bottom: 16px;
+  padding: 14px;
+  background: #f8fafc;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+}
+
+.consent-box.has-error {
+  border-color: var(--error);
+  background: var(--error-bg);
+}
+
+.consent-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 0.9375rem;
+  line-height: 1.48;
+  color: var(--text);
+}
+
+.consent-checkbox {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  margin-top: 2px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.privacy-inline-link {
+  margin: 10px 0 0 34px;
+  font-size: 0.9375rem;
+}
+
+.privacy-inline-link a,
+.site-footer a,
+.text-link {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* Contenedor de verificación Cloudflare Turnstile */
+.turnstile-group {
+  margin: 16px 0;
+  padding: 12px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.turnstile-group.has-error {
+  border-color: var(--error);
+  background: var(--error-bg);
+}
+
+.turnstile-label {
+  margin: 0 0 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.turnstile-widget-slot {
+  min-height: 65px;
+  overflow-x: auto;
+}
+
+.submit-wrap {
+  margin-top: 20px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 20px;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  font-family: inherit;
+  color: #ffffff;
+  background-color: var(--primary);
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+}
+
+.btn-primary:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--primary);
+  background: #ffffff;
+  border: 1.5px solid var(--primary);
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+/* Pantalla de confirmación */
+.confirm-card {
+  background: var(--surface);
+  border: 1.5px solid var(--success-border);
+  border-radius: var(--radius);
+  padding: 20px 16px;
+  box-shadow: var(--shadow);
+}
+
+.confirm-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--success-bg);
+  color: var(--success);
+  font-weight: 700;
+  font-size: 0.875rem;
+  margin-bottom: 10px;
+}
+
+.confirm-card h2 {
+  margin: 0 0 10px;
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+.confirm-summary {
+  margin: 16px 0;
+  padding: 14px;
+  background: var(--surface-accent);
+  border: 1.5px solid #93c5fd;
+  border-radius: 10px;
+}
+
+.confirm-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 4px 0;
+}
+
+.confirm-row + .confirm-row {
+  border-top: 1px solid #cbd5e1;
+  margin-top: 6px;
+  padding-top: 10px;
+}
+
+.confirm-value-big {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pie de página */
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: #ffffff;
+  padding: 18px 16px;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+.footer-inner {
+  max-width: 560px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-inner p {
+  margin: 0;
+}
+
+/* Modal accesible para aviso de privacidad sin perder lo escrito en el formulario */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 1000;
+  padding: 12px;
+}
+
+.modal-backdrop[hidden] {
+  display: none !important;
+}
+
+.modal-dialog {
+  background: #ffffff;
+  width: 100%;
+  max-width: 560px;
+  max-height: 88vh;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.25);
+}
+
+.modal-header {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.modal-close {
+  background: #f1f5f9;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  min-width: 40px;
+  min-height: 40px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.modal-body {
+  padding: 16px;
+  overflow-y: auto;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.modal-body h3 {
+  margin: 16px 0 6px;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.modal-body h3:first-child {
+  margin-top: 0;
+}
+
+.modal-body p,
+.modal-body ul {
+  margin: 0 0 10px;
+}
+
+.modal-footer {
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  background: #f8fafc;
+}
+
+.privacy-page h1 {
+  font-size: 1.5rem;
+  margin-top: 8px;
+}
+
+.privacy-page h2 {
+  font-size: 1.1rem;
+  margin: 20px 0 6px;
+}
+
+.privacy-page p,
+.privacy-page ul {
+  margin: 0 0 12px;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding-top: 20px;
+  }
+
+  .card {
+    padding: 22px;
+  }
+
+  .hero h1 {
+    font-size: 1.6rem;
+  }
+
+  .modal-backdrop {
+    align-items: center;
+  }
+}

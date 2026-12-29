@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi 7% · Revisión gratuita de tu 7% de salud</title>
+  <meta name="description" content="Mi 7%: reviso gratis si tu plan te está costando más que tu 7%. Calcula tu cotización legal del 7% en pesos chilenos y deja tus datos para revisar tu caso.">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+</head>
+<body>
+  <main class="container">
+    <div class="brand-bar">
+      <span class="brand-mark" data-config-brand>Mi 7%</span>
+      <span class="badge">Sin costo y sin cambiar nada</span>
+    </div>
+
+    <header class="hero">
+      <h1>Reviso gratis si tu plan te está costando más que tu 7%</h1>
+      <p class="hero-lead">
+        <strong>La diferencia sobre tu 7% la pagas tú.</strong> Calcula tu 7% legal al instante y deja tus datos para que te contacten a revisar tu caso. Esta página no vende, no cambia nada en tu plan actual y no promete un precio.
+      </p>
+    </header>
+
+    <section id="vista-formulario" class="card" aria-label="Calculadora del 7% y solicitud de revisión">
+      <form id="lead-form" novalidate>
+        <div id="resumen-errores" class="error-summary" role="alert" aria-live="assertive" hidden></div>
+
+        <!-- Campo 1: Teléfono -->
+        <div class="field-group" id="grupo-telefono">
+          <label class="field-label" for="campo-telefono">
+            1. Teléfono <span class="req-tag" aria-hidden="true">*</span>
+          </label>
+          <div class="input-prefix-wrap">
+            <span class="input-prefix" aria-hidden="true">+56</span>
+            <input
+              id="campo-telefono"
+              name="telefono"
+              type="tel"
+              inputmode="tel"
+              autocomplete="tel-national"
+              maxlength="20"
+              class="input-control"
+              placeholder="9 1234 5678"
+              aria-describedby="ayuda-telefono error-telefono"
+              aria-required="true"
+            >
+          </div>
+          <p id="ayuda-telefono" class="field-hint">WhatsApp chileno: 9 dígitos empezando en 9 (ej. +56 9 1234 5678).</p>
+          <p id="error-telefono" class="field-error" hidden></p>
+        </div>
+
+        <!-- Campo 2: Renta imponible mensual declarada -->
+        <div class="field-group" id="grupo-renta">
+          <label class="field-label" for="campo-renta">
+            2. Renta imponible mensual declarada <span class="req-tag" aria-hidden="true">*</span>
+          </label>
+          <div class="input-prefix-wrap">
+            <span class="input-prefix" aria-hidden="true">$</span>
+            <input
+              id="campo-renta"
+              name="renta_imponible"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              maxlength="16"
+              class="input-control"
+              placeholder="1.200.000"
+              aria-describedby="ayuda-renta error-renta"
+              aria-required="true"
+            >
+          </div>
+          <p id="ayuda-renta" class="field-hint">En pesos chilenos, sin decimales (puedes usar puntos de miles).</p>
+          <p id="error-renta" class="field-error" hidden></p>
+        </div>
+
+        <!-- Calculadora del 7% en primera pantalla -->
+        <div class="calc-box" aria-live="polite" role="status">
+          <div class="calc-header">
+            <span class="calc-title">Tu 7% calculado al mes:</span>
+            <span id="resultado-siete" class="calc-amount">$0</span>
+          </div>
+          <p class="calc-caption">
+            Este monto es la <strong>cotización legal de salud</strong> correspondiente a la renta declarada. No es un ahorro y no es un precio.
+          </p>
+          <p id="aviso-tope-imponible" class="tope-notice" hidden></p>
+        </div>
+
+        <hr class="divider">
+        <p class="form-subtitle">Datos actuales para revisar tu caso</p>
+
+        <!-- Campo 3: Nombre completo -->
+        <div class="field-group" id="grupo-nombre">
+          <label class="field-label" for="campo-nombre">
+            3. Nombre completo <span class="req-tag" aria-hidden="true">*</span>
+          </label>
+          <input
+            id="campo-nombre"
+            name="nombre_completo"
+            type="text"
+            autocomplete="name"
+            maxlength="180"
+            class="input-control"
+            placeholder="Nombre y apellido"
+            aria-describedby="error-nombre"
+            aria-required="true"
+          >
+          <p id="error-nombre" class="field-error" hidden></p>
+        </div>
+
+        <!-- Campo 4: Isapre actual -->
+        <div class="field-group" id="grupo-isapre">
+          <label class="field-label" for="campo-isapre">
+            4. Isapre actual <span class="req-tag" aria-hidden="true">*</span>
+          </label>
+          <input
+            id="campo-isapre"
+            name="isapre_actual"
+            type="text"
+            autocomplete="off"
+            maxlength="180"
+            class="input-control"
+            placeholder="Escribe el nombre de tu isapre, o Fonasa"
+            aria-describedby="ayuda-isapre error-isapre"
+            aria-required="true"
+          >
+          <p id="ayuda-isapre" class="field-hint">Escribe directamente el nombre de tu institución actual o Fonasa.</p>
+          <p id="error-isapre" class="field-error" hidden></p>
+        </div>
+
+        <!-- Campo 5: Tiempo en esa isapre -->
+        <div class="field-group" id="grupo-tiempo">
+          <label class="field-label" for="campo-tiempo">
+            5. Tiempo en esa isapre <span class="req-tag" aria-hidden="true">*</span>
+          </label>
+          <div class="select-wrapper">
+            <select
+              id="campo-tiempo"
+              name="tiempo_isapre"
+              class="select-control"
+              aria-describedby="error-tiempo"
+              aria-required="true"
+            >
+              <option value="">Selecciona una opción</option>
+              <option value="Menos de 1 año">Menos de 1 año</option>
+              <option value="1 año o más">1 año o más</option>
+            </select>
+          </div>
+          <p id="error-tiempo" class="field-error" hidden></p>
+        </div>
+
+        <!-- Campo 6: Descuento por salud al mes -->
+        <div class="field-group" id="grupo-descuento">
+          <label class="field-label" for="campo-descuento">
+            6. Descuento por salud al mes <span class="req-tag" aria-hidden="true">*</span>
+          </label>
+          <div class="select-wrapper">
+            <select
+              id="campo-descuento"
+              name="descuento_salud_mes"
+              class="select-control"
+              aria-describedby="error-descuento"
+              aria-required="true"
+            >
+              <option value="">Selecciona un tramo</option>
+              <option value="Menos de $50.000">Menos de $50.000</option>
+              <option value="$50.000 a $84.000">$50.000 a $84.000</option>
+              <option value="$84.001 a $120.000">$84.001 a $120.000</option>
+              <option value="$120.001 a $180.000">$120.001 a $180.000</option>
+              <option value="Más de $180.000">Más de $180.000</option>
+              <option value="No lo sé">No lo sé</option>
+            </select>
+          </div>
+          <p id="error-descuento" class="field-error" hidden></p>
+        </div>
+
+        <!-- Campo 7: Pago adicional de tu bolsillo por el plan -->
+        <div class="field-group" id="grupo-adicional">
+          <label class="field-label" for="campo-adicional">
+            7. Pago adicional de tu bolsillo por el plan <span class="req-tag" aria-hidden="true">*</span>
+          </label>
+          <div class="select-wrapper">
+            <select
+              id="campo-adicional"
+              name="pago_adicional_bolsillo"
+              class="select-control"
+              aria-describedby="error-adicional"
+              aria-required="true"
+            >
+              <option value="">Selecciona un tramo</option>
+              <option value="Nada, el plan cabe en mi 7%">Nada, el plan cabe en mi 7%</option>
+              <option value="Hasta $20.000">Hasta $20.000</option>
+              <option value="$20.001 a $50.000">$20.001 a $50.000</option>
+              <option value="$50.001 a $100.000">$50.001 a $100.000</option>
+              <option value="Más de $100.000">Más de $100.000</option>
+              <option value="No lo sé">No lo sé</option>
+            </select>
+          </div>
+          <p id="error-adicional" class="field-error" hidden></p>
+        </div>
+
+        <!-- Campo 8: Comuna y clínica donde te atiendes habitualmente -->
+        <div class="field-group" id="grupo-comuna-clinica">
+          <label class="field-label" for="campo-comuna-clinica">
+            8. Comuna y clínica donde te atiendes habitualmente <span class="req-tag" aria-hidden="true">*</span>
+          </label>
+          <input
+            id="campo-comuna-clinica"
+            name="comuna_clinica_habitual"
+            type="text"
+            autocomplete="off"
+            maxlength="180"
+            class="input-control"
+            placeholder="Ej. Providencia, clínica o centro habitual"
+            aria-describedby="error-comuna-clinica"
+            aria-required="true"
+          >
+          <p id="error-comuna-clinica" class="field-error" hidden></p>
+        </div>
+
+        <!-- Campo 9: Clínicas de preferencia (opcional) -->
+        <div class="field-group" id="grupo-clinicas-preferencia">
+          <label class="field-label" for="campo-clinicas-preferencia">
+            9. Clínicas de preferencia <span class="opt-tag">(opcional)</span>
+          </label>
+          <input
+            id="campo-clinicas-preferencia"
+            name="clinicas_preferencia"
+            type="text"
+            autocomplete="off"
+            maxlength="180"
+            class="input-control"
+            placeholder="Una o más, separadas por coma"
+            aria-describedby="ayuda-clinicas-preferencia"
+          >
+          <p id="ayuda-clinicas-preferencia" class="field-hint">
+            Preferencia declarada de atención (puedes dejarlo vacío; no indiques información médica).
+          </p>
+        </div>
+
+        <!-- Segunda barrera antiabuso: Honeypot invisible para usuarios humanos -->
+        <div class="hp-trap" aria-hidden="true">
+          <label for="campo-sitio-web-empresa">No completar este campo</label>
+          <input
+            id="campo-sitio-web-empresa"
+            name="sitio_web_empresa"
+            type="text"
+            tabindex="-1"
+            autocomplete="off"
+            data-honeypot="true"
+          >
+        </div>
+
+        <!-- Consentimiento obligatorio y separado del botón de envío -->
+        <div class="consent-box" id="grupo-consentimiento">
+          <label class="consent-label" for="campo-consentimiento">
+            <input
+              id="campo-consentimiento"
+              name="consentimiento"
+              type="checkbox"
+              class="consent-checkbox"
+              aria-describedby="error-consentimiento"
+              aria-required="true"
+            >
+            <span id="texto-consentimiento" data-config-consent>Acepto que mis datos sean tratados para que un ejecutivo de ventas de isapre me contacte y me ayude a revisar mi plan de salud. Entiendo que la finalidad es esta revisión comercial, que mis datos podrán ser comunicados a la isapre o al ejecutivo que gestione mi caso, que se conservarán por un máximo de doce meses y que puedo pedir acceso, corrección, eliminación o revocar este consentimiento escribiendo a mi7xciento@gmail.com. Mis datos no se usarán para otros fines ni se venderán a terceros.</span>
+          </label>
+          <p class="privacy-inline-link">
+            <a href="/privacidad" id="link-privacidad-form" data-open-privacy="true">Leer aviso de privacidad completo</a>
+          </p>
+          <p id="error-consentimiento" class="field-error" hidden></p>
+        </div>
+
+        <!-- Primera barrera antiabuso: Cloudflare Turnstile validado en el servidor -->
+        <div class="turnstile-group" id="grupo-turnstile">
+          <p class="turnstile-label">Verificación de seguridad</p>
+          <div id="turnstile-widget" class="turnstile-widget-slot" data-sitekey="0x4AAAAAAHG2RQR4dryLvYwr"></div>
+          <p id="error-turnstile" class="field-error" hidden></p>
+        </div>
+
+        <div class="submit-wrap">
+          <button type="submit" id="btn-enviar" class="btn-primary">
+            Enviar datos para revisión gratuita
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Pantalla de confirmación mostrando nuevamente el 7% calculado por el servidor -->
+    <section id="vista-confirmacion" class="confirm-card" aria-live="polite" hidden>
+      <span class="confirm-badge">Solicitud registrada</span>
+      <h2>Recibimos tus datos para revisar tu caso</h2>
+      <p>
+        Gracias, <strong id="conf-nombre"></strong>. Un ejecutivo te contactará al número <strong id="conf-telefono"></strong> para realizar la revisión gratuita de tu plan actual, sin costo y sin cambiar nada por el hecho de esta consulta.
+      </p>
+
+      <div class="confirm-summary">
+        <div class="confirm-row">
+          <span>Renta imponible declarada:</span>
+          <strong id="conf-renta">$0</strong>
+        </div>
+        <div class="confirm-row">
+          <span>Tu 7% legal calculado:</span>
+          <span id="conf-siete" class="confirm-value-big">$0</span>
+        </div>
+        <p class="calc-caption">
+          Este monto corresponde a la <strong>cotización legal de salud</strong> de tu renta declarada (7%). No es un ahorro y no es un precio.
+        </p>
+        <p id="conf-aviso-tope" class="tope-notice" hidden></p>
+      </div>
+
+      <p class="field-hint" id="conf-hora"></p>
+      <p class="field-hint">
+        Recuerda que puedes ejercer tus derechos de acceso, corrección, eliminación o revocación escribiendo a <a href="mailto:mi7xciento@gmail.com" class="text-link" data-config-email>mi7xciento@gmail.com</a>.
+      </p>
+
+      <div class="submit-wrap">
+        <button type="button" id="btn-nueva-consulta" class="btn-secondary">
+          Volver a la calculadora
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong data-config-brand>Mi 7%</strong> · Servicio informativo de revisión gratuita respecto del 7% legal de cotización de salud en Chile. No vendemos datos ni solicitamos antecedentes médicos.</p>
+      <p>
+        <a href="/privacidad" id="link-privacidad-footer" data-open-privacy="true">Aviso de privacidad</a>
+        · Contacto de privacidad: <a href="mailto:mi7xciento@gmail.com" data-config-email>mi7xciento@gmail.com</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Modal accesible de Aviso de Privacidad (permite consultarlo sin perder los datos escritos) -->
+  <div id="modal-privacidad" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-privacidad" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="titulo-modal-privacidad">Aviso de privacidad · Mi 7%</h2>
+        <button type="button" id="cerrar-modal-privacidad" class="modal-close" aria-label="Cerrar aviso de privacidad">×</button>
+      </div>
+      <div class="modal-body">
+        <h3>1. Responsable del tratamiento</h3>
+        <p>
+          El responsable del tratamiento de los datos ingresados para esta solicitud es <strong>Mi 7%</strong> (gestión del servicio de revisión comercial del 7% de salud). Correo oficial de contacto: <a href="mailto:mi7xciento@gmail.com" class="text-link" data-config-email>mi7xciento@gmail.com</a>.
+        </p>
+
+        <h3>2. Finalidad</h3>
+        <p>
+          La finalidad exclusiva es realizar una <strong>revisión comercial</strong> gratuita para conocer si tu plan de salud actual te está costando más que tu 7% legal y que un <strong>ejecutivo de ventas de isapre te contacte</strong> para revisar tu caso. No se solicitan datos sensibles de salud, y tus datos no se usarán para otros fines ni se venderán a terceros.
+        </p>
+
+        <h3>3. Destinatarios y proveedores tecnológicos que reciben datos</h3>
+        <p>
+          Con tu consentimiento expreso, tus datos podrán ser comunicados o procesados exclusivamente por los siguientes terceros y encargados operacionales:
+        </p>
+        <ul id="lista-terceros-modal">
+          <li><strong>Isapre o ejecutivo de ventas asignado al caso:</strong> destinatario comercial autorizado para contactarte y realizar la revisión comercial de tu plan.</li>
+          <li><strong>Cloudflare, Inc.:</strong> infraestructura web (Cloudflare Pages), almacenamiento primario de contactos (Cloudflare D1) y verificación antiabuso del formulario (Cloudflare Turnstile).</li>
+          <li><strong>Google LLC:</strong> planilla privada de gestión comercial (Google Sheets / Google Drive) y buzón oficial de avisos internos (Gmail / Google Apps Script) bajo la cuenta oficial de Mi 7%.</li>
+          <li><strong>FormSubmit (Devro LABS):</strong> pasarela transaccional de despacho de avisos por correo electrónico hacia la cuenta oficial cuando opera dicho canal de envío.</li>
+        </ul>
+
+        <h3>4. Plazo máximo de conservación y eliminación efectiva a 12 meses</h3>
+        <p>
+          Tus datos se conservarán por un plazo <strong>máximo de doce (12) meses</strong> desde que otorgas el consentimiento, o hasta que solicites antes su eliminación o revoques tu autorización. Al cumplirse los doce meses (o ante tu solicitud), se eliminan tanto el registro en la base de datos primaria (Cloudflare D1) como su fila en la planilla de gestión (Google Sheets) y las copias de avisos recibidas en el buzón oficial de correo (Gmail). En caso de intervenir pasarelas transaccionales de correo (FormSubmit), sus registros técnicos de tránsito quedan sujetos a las políticas de depuración del proveedor y se tramita su baja ante solicitudes de supresión.
+        </p>
+
+        <h3>5. Derechos del titular y contacto</h3>
+        <p>
+          Puedes solicitar en cualquier momento y sin costo el <strong>acceso, rectificación (corrección), eliminación</strong> de tus datos o la <strong>revocación</strong> de tu consentimiento escribiendo a <a href="mailto:mi7xciento@gmail.com" class="text-link" data-config-email>mi7xciento@gmail.com</a>.
+        </p>
+
+        <h3>6. Normativa aplicable</h3>
+        <p>
+          Rige la Ley N° 19.628 sobre Protección de la Vida Privada; y la Ley N° 21.719 desde el 15 de octubre de 2027.
+        </p>
+        <p>
+          <a href="/privacidad" target="_blank" rel="noopener" class="text-link">Abrir aviso de privacidad en una página independiente</a>
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btn-entendido-privacidad" class="btn-primary">Cerrar aviso</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

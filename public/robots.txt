@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /contactos
+Disallow: /contactos/
+Disallow: /api/
+Allow: /
