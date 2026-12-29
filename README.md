@@ -7,6 +7,7 @@ Página pública de captación en español para Chile, diseñada primero para te
 - **URL pública en producción (HTTPS):** https://mi7porciento.pages.dev
 - **Aviso de privacidad independiente:** https://mi7porciento.pages.dev/privacidad
 - **Vista privada de contactos (exige `#<CREDENCIAL>` en fragmento, sin ella responde `403`):** https://mi7porciento.pages.dev/contactos
+- **Repositorio de código fuente:** https://github.com/EldeSiempre100/mi7porciento
 
 > **Nota de seguridad:** La credencial privada de acceso a `/contactos` jamás se almacena en el repositorio, en el HTML/JS del cliente ni en los informes. Se entrega por separado mediante canal privado y se configura en Cloudflare como secreto cifrado (`CONTACTS_VIEW_TOKEN`).
 

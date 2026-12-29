@@ -5,6 +5,7 @@
 - **URL pública desplegada (Cloudflare Pages, HTTPS):** https://mi7porciento.pages.dev
 - **Aviso de privacidad:** https://mi7porciento.pages.dev/privacidad
 - **Enlace base a la vista privada de contactos:** https://mi7porciento.pages.dev/contactos *(sin fragmento `#<CREDENCIAL>` responde HTTP `403`; la credencial se entrega por separado mediante canal privado local fuera del repositorio y fuera de este informe)*.
+- **Repositorio con código completo e historial:** https://github.com/EldeSiempre100/mi7porciento
 
 ---
 
