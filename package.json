@@ -1,0 +1,12 @@
+{
+  "name": "mi7porciento",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Mi 7% (Mi7porciento) — Versión consolidada con calculadora del 7% legal de salud en Chile, tope imponible, Cloudflare Turnstile, D1, vista protegida y sincronización con Google Sheets",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/verify-all.mjs",
+    "dev": "npx wrangler pages dev public",
+    "deploy": "npx wrangler pages deploy public --project-name mi7porciento --branch main"
+  }
+}

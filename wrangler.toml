@@ -1,0 +1,8 @@
+name = "mi7porciento"
+pages_build_output_dir = "public"
+compatibility_date = "2025-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mi7porciento-db"
+database_id = "d0a2a97d-58f8-49be-8f1c-9a9330eeab43"
